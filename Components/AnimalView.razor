@@ -1,0 +1,32 @@
+﻿@using LambdaPractice.Logic
+
+<h2>@Animal.GetType().Name</h2>
+<label>
+    Food to eat
+    <input @bind=foodToEat /> 
+</label>
+<button @onclick="EatFood">Feed the @Animal.GetType().Name</button>
+
+<h4>Recently Consumed Food</h4>
+<ul>
+@foreach(var food in Animal.RecentlyConsumedFood)
+{
+    <li>@food</li>
+}
+</ul>
+
+@code {
+
+    [Parameter]
+    public Animal Animal { get; set; }
+    private string foodToEat;
+    
+    private void EatFood()
+    {
+        if (!string.IsNullOrEmpty(foodToEat))
+        {
+            Animal.Eat(foodToEat);
+            foodToEat = string.Empty;
+        }
+    }
+}

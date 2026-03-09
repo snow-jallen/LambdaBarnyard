@@ -1,0 +1,47 @@
+@using LambdaPractice.Logic
+<h1>Make an Animal</h1>
+
+<label>
+    <input type="radio" name="animal" value="sheep" 
+        checked="@(animalType == "sheep")" 
+        @onchange="OnAnimalChange" /> 
+    Is it a sheep?
+</label>
+<label>
+    <input type="radio" name="animal" value="cow" 
+        checked="@(animalType == "cow")" 
+        @onchange="OnAnimalChange" /> 
+    Is it a cow?
+</label>
+<label>
+    <input type="radio" name="animal" value="horse" 
+        checked="@(animalType == "horse")" 
+        @onchange="OnAnimalChange" /> 
+    Is it a horse?
+</label>
+
+<br>
+
+<button @onclick="CreateAnimal">Create a new @animalType</button>
+
+@code
+{
+    private string? animalType = "sheep";
+    
+    void OnAnimalChange(ChangeEventArgs e) => animalType = e.Value?.ToString();
+
+    void CreateAnimal()
+    {
+        if (animalType != null)
+        {
+            Animal animal = animalType switch
+            {
+                "sheep" => new Sheep(),
+                "cow" => new Cow(),
+                //"horse" => new Horse(),
+                _ => throw new InvalidOperationException("Unknown animal type")
+            };
+            Barnyard.Animals.Add(animal);
+        }
+    }
+}
